@@ -272,6 +272,24 @@ RSpec.describe Hanami::RSpec::Commands::Install do
       expect(fs.read("spec/requests/root_spec.rb")).to eq(request_spec)
     end
 
+    context "when run again on an existing app" do
+      it "does not overwrite existing files or duplicate additions" do
+        subject.call
+
+        fs.write("spec/spec_helper.rb", "# existing spec helper\n")
+        fs.write("spec/requests/root_spec.rb", "# existing root spec\n")
+        gemfile = fs.read("Gemfile")
+        gitignore = fs.read(".gitignore")
+
+        subject.call
+
+        expect(fs.read("spec/spec_helper.rb")).to eq("# existing spec helper\n")
+        expect(fs.read("spec/requests/root_spec.rb")).to eq("# existing root spec\n")
+        expect(fs.read("Gemfile")).to eq(gemfile)
+        expect(fs.read(".gitignore")).to eq(gitignore)
+      end
+    end
+
     context "hanami-db not bundled" do
       before do
         allow(Hanami).to receive(:bundled?).with("hanami-db").and_return false

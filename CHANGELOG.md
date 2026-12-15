@@ -17,6 +17,8 @@ and this project adheres to [Break Versioning](https://www.taoensso.com/break-ve
 
 ### Fixed
 
+- Make the `install` hook safe to run more than once by skipping existing files and duplicate additions to `Gemfile` and `.gitignore`. (@varunswaika)
+
 ### Security
 
 [Unreleased]: https://github.com/hanami/rspec/compare/v3.1.0.rc1...HEAD

@@ -17,7 +17,7 @@ module Hanami
 
         # @since 2.1.0
         # @api private
-        def call(app, slice, name)
+        def call(app, slice, name, force: false)
           context = Struct.new(
             :camelized_app_name,
             :camelized_slice_name,
@@ -31,9 +31,9 @@ module Hanami
           )
 
           if slice
-            generate_for_slice(slice, context)
+            generate_for_slice(slice, context, force:)
           else
-            generate_for_app(context)
+            generate_for_app(context, force:)
           end
         end
 
@@ -41,24 +41,26 @@ module Hanami
 
         # @since 2.1.0
         # @api private
-        def generate_for_slice(slice, context)
+        def generate_for_slice(slice, context, force:)
           generate_base_part_for_app(context)
           generate_base_part_for_slice(context, slice)
 
-          fs.write(
+          fs.create_or_skip(
             "spec/slices/#{slice}/views/parts/#{context.underscored_name}_spec.rb",
-            t("part_slice_spec.erb", context)
+            t("part_slice_spec.erb", context),
+            force:
           )
         end
 
         # @since 2.1.0
         # @api private
-        def generate_for_app(context)
+        def generate_for_app(context, force:)
           generate_base_part_for_app(context)
 
-          fs.write(
+          fs.create_or_skip(
             "spec/views/parts/#{context.underscored_name}_spec.rb",
-            t("part_spec.erb", context)
+            t("part_spec.erb", context),
+            force:
           )
         end
 

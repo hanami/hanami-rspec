@@ -49,21 +49,21 @@ module Hanami
         def copy_dotrspec
           copy_unless_present(
             fs.expand_path(fs.join("generators", "dotrspec"), __dir__),
-            fs.expand_path(fs.join(".rspec"))
+            fs.join(".rspec")
           )
         end
 
         def copy_spec_helper
           copy_unless_present(
             fs.expand_path(fs.join("generators", "helper.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "spec_helper.rb"))
+            fs.join("spec", "spec_helper.rb")
           )
         end
 
         def copy_support_rspec
           copy_unless_present(
             fs.expand_path(fs.join("generators", "support_rspec.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "rspec.rb"))
+            fs.join("spec", "support", "rspec.rb")
           )
         end
 
@@ -72,26 +72,26 @@ module Hanami
 
           copy_unless_present(
             fs.expand_path(fs.join("generators/support_db.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "db.rb"))
+            fs.join("spec", "support", "db.rb")
           )
 
           copy_unless_present(
             fs.expand_path(fs.join("generators/support_db_cleaning.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "db", "cleaning.rb"))
+            fs.join("spec", "support", "db", "cleaning.rb")
           )
         end
 
         def copy_support_features
           copy_unless_present(
             fs.expand_path(fs.join("generators", "support_features.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "features.rb"))
+            fs.join("spec", "support", "features.rb")
           )
         end
 
         def copy_support_operations
           copy_unless_present(
             fs.expand_path(fs.join("generators", "support_operations.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "operations.rb"))
+            fs.join("spec", "support", "operations.rb")
           )
         end
 
@@ -100,28 +100,26 @@ module Hanami
 
           copy_unless_present(
             fs.expand_path(fs.join("generators", "support_mailers.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "mailers.rb"))
+            fs.join("spec", "support", "mailers.rb")
           )
         end
 
         def copy_support_requests
           copy_unless_present(
             fs.expand_path(fs.join("generators", "support_requests.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "support", "requests.rb"))
+            fs.join("spec", "support", "requests.rb")
           )
         end
 
         def generate_request_spec
           copy_unless_present(
             fs.expand_path(fs.join("generators", "request.rb"), __dir__),
-            fs.expand_path(fs.join("spec", "requests", "root_spec.rb"))
+            fs.join("spec", "requests", "root_spec.rb")
           )
         end
 
         def copy_unless_present(source, target)
-          return if fs.exist?(target)
-
-          fs.cp(source, target)
+          fs.create_or_skip(target, fs.read(source))
         end
       end
 

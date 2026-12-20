@@ -6,7 +6,8 @@ RSpec.describe Hanami::RSpec::Commands::Install do
   describe "#call" do
     subject { described_class.new(fs: fs) }
 
-    let(:fs) { Dry::Files.new }
+    let(:fs) { Hanami::CLI::Files.new(stdout:) }
+    let(:stdout) { StringIO.new }
     let(:dir) { Dir.mktmpdir }
     let(:app) { "synth" }
     let(:app_name) { "Synth" }
@@ -276,15 +277,30 @@ RSpec.describe Hanami::RSpec::Commands::Install do
       it "does not overwrite existing files or duplicate additions" do
         subject.call
 
-        fs.write("spec/spec_helper.rb", "# existing spec helper\n")
-        fs.write("spec/requests/root_spec.rb", "# existing root spec\n")
+        existing_files = %w[
+          .rspec
+          spec/spec_helper.rb
+          spec/support/rspec.rb
+          spec/support/db.rb
+          spec/support/db/cleaning.rb
+          spec/support/features.rb
+          spec/support/operations.rb
+          spec/support/mailers.rb
+          spec/support/requests.rb
+          spec/requests/root_spec.rb
+        ]
+        existing_files.each { |path| fs.write(path, "# existing #{path}\n") }
         gemfile = fs.read("Gemfile")
         gitignore = fs.read(".gitignore")
+        stdout.truncate(0)
+        stdout.rewind
 
         subject.call
 
-        expect(fs.read("spec/spec_helper.rb")).to eq("# existing spec helper\n")
-        expect(fs.read("spec/requests/root_spec.rb")).to eq("# existing root spec\n")
+        existing_files.each do |path|
+          expect(fs.read(path)).to eq("# existing #{path}\n")
+          expect(stdout.string).to include("skip  #{path}\n")
+        end
         expect(fs.read("Gemfile")).to eq(gemfile)
         expect(fs.read(".gitignore")).to eq(gitignore)
       end

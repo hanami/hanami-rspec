@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - Use the app's inflector when generating specs for `hanami generate slice`, so the module name in the generated spec respects the app's custom inflections (such as acronyms). (@timriley in #52)
+- Make the `install` hook safe to run more than once by skipping existing files and duplicate additions to `Gemfile` and `.gitignore`. (@varunswaika in #55)
 
 ### Security
 

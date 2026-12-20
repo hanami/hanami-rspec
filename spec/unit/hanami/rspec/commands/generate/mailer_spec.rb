@@ -7,7 +7,8 @@ RSpec.describe Hanami::RSpec::Commands::Generate::Mailer do
   describe "#call" do
     subject { described_class.new(fs: fs) }
 
-    let(:fs) { Dry::Files.new }
+    let(:fs) { Hanami::CLI::Files.new(stdout:) }
+    let(:stdout) { StringIO.new }
 
     let(:app_name) { "Bookshelf" }
 
@@ -61,6 +62,42 @@ RSpec.describe Hanami::RSpec::Commands::Generate::Mailer do
 
             expect(fs.exist?("spec/mailers/welcome_spec.rb")).to be false
           end
+        end
+      end
+    end
+
+    context "spec file" do
+      let(:spec_path) { "spec/mailers/welcome_spec.rb" }
+      let(:existing_content) { "# my spec\n" }
+
+      it "creates the spec file if it does not exist" do
+        within_app_dir do
+          subject.call(name: mailer_name)
+
+          expect(fs.read(spec_path)).to include("RSpec.describe #{app_name}::Mailers::Welcome")
+          expect(stdout.string).to include("create  #{spec_path}")
+        end
+      end
+
+      it "skips the spec file if it exists" do
+        within_app_dir do
+          fs.write(spec_path, existing_content)
+
+          subject.call(name: mailer_name)
+
+          expect(fs.read(spec_path)).to eq(existing_content)
+          expect(stdout.string).to include("skip  #{spec_path}")
+        end
+      end
+
+      it "overwrites the spec file if it exists and force given" do
+        within_app_dir do
+          fs.write(spec_path, existing_content)
+
+          subject.call(name: mailer_name, force: true)
+
+          expect(fs.read(spec_path)).to include("RSpec.describe #{app_name}::Mailers::Welcome")
+          expect(stdout.string).to include("update  #{spec_path}")
         end
       end
     end

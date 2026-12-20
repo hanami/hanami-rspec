@@ -17,17 +17,17 @@ module Hanami
 
         # @since 2.0.0
         # @api private
-        def call(slice)
+        def call(slice, force: false)
           context = Struct.new(:slice, :camelized_slice_name).new(
             slice,
             inflector.camelize(slice)
           )
 
-          fs.write("spec/slices/#{slice}/action_spec.rb", t("action_spec.erb", context))
+          fs.create_or_skip("spec/slices/#{slice}/action_spec.rb", t("action_spec.erb", context), force:)
           # fs.write("spec/slices/#{slice}/view_spec.rb", t("view_spec.erb", context))
           # fs.write("spec/slices/#{slice}/repository_spec.rb", t("repository_spec.erb", context))
 
-          fs.write("spec/slices/#{slice}/actions/.keep", t("keep.erb", context))
+          fs.create_or_skip("spec/slices/#{slice}/actions/.keep", t("keep.erb", context), force:)
           # fs.write("spec/slices/#{slice}/views/.keep", t("keep.erb", context))
           # fs.write("spec/slices/#{slice}/templates/.keep", t("keep.erb", context))
           # fs.write("spec/slices/#{slice}/templates/layouts/.keep", t("keep.erb", context))

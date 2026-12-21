@@ -10,11 +10,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- Declare the `--skip-tests` option for each `hanami generate` command that hanami-rspec hooks into, using Dry CLI's `Registry#option`. hanami-rspec no longer depends on hanami-cli to declare this option. (@timriley in #52)
-
 ### Deprecated
 
 ### Removed
+
+### Fixed
+
+### Security
+
+[Unreleased]: https://github.com/hanami/hanami-rspec/compare/v3.1.0...main
+
+## [3.1.0] - 2026-12-21
+
+### Changed
+
+- Declare the `--skip-tests` option for each `hanami generate` command that hanami-rspec hooks into, using Dry CLI's `Registry#option`. hanami-rspec no longer depends on hanami-cli to declare this option. (@timriley in #52)
 
 ### Fixed
 
@@ -22,9 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Make the `install` hook safe to run more than once by skipping existing files and duplicate additions to `Gemfile` and `.gitignore`. (@varunswaika in #55)
 - Do not overwrite existing spec files when running `hanami generate` for actions, mailers, operations, parts and slices. hanami-rspec now skips these files and prints a "skip" line instead. Pass `--force` to overwrite them. (@timriley in #56)
 
-### Security
-
-[Unreleased]: https://github.com/hanami/hanami-rspec/compare/v3.0.0...main
+[3.1.0]: https://github.com/hanami/hanami-rspec/compare/v3.0.0...v3.1.0
 
 ## [3.1.0.rc1] - 2026-11-27
 
